@@ -12,14 +12,24 @@
 > **ملاحظة مهمة:** هالريبو ما فيه ملف التطبيق نفسه، ولا بيوزّعه. الأداة بس،
 > وأنت بتجيب نسخة YTV Pro تبعتك بنفسك وبتحوّلها على جهازك.
 
-## طريقة الاستخدام
+## طريقتين للتحويل: تطبيق أو أوامر
+
+### 1) تطبيق الجوال (الأسهل)
+
+نزّل تطبيق المحوّل من صفحة
+[Releases](https://github.com/richomeless/YTV-Pro-32bit-Converter/releases)،
+ثبّته على جوالك الأندرويد، اختر ملف YTV Pro اللي عندك، واضغط تحويل.
+بيطلّع لك ملف 32 بت جاهز تحفظه أو تشاركه للتلفزيون. ما بده كمبيوتر
+ولا أوامر ولا إنترنت.
+
+### 2) الأوامر على الكمبيوتر
 
 المتطلبات: كمبيوتر عليه Python 3.8+ و JDK 17 أو أحدث (Java). باقي الأدوات
 بتنزّل لحالها أول مرة.
 
 ```bash
-git clone https://github.com/richomeless/YtvProbe.git
-cd YtvProbe/converter
+git clone https://github.com/richomeless/YTV-Pro-32bit-Converter.git
+cd YTV-Pro-32bit-Converter/converter
 python convert.py YTV_PRO.apks
 ```
 
@@ -65,14 +75,19 @@ up on the Android TV home screen.
 > It only contains the converter; you supply your own copy and convert
 > it on your own machine.
 
-## Usage
+## Usage: app or command line
 
-Requirements: Python 3.8+ and JDK 17+. Everything else downloads
-automatically on first run.
+**Phone app (easiest):** download the converter app from
+[Releases](https://github.com/richomeless/YTV-Pro-32bit-Converter/releases),
+install it on your Android phone, pick your YTV Pro file, tap convert.
+No computer, no commands, no internet needed.
+
+**Command line (computer):** requires Python 3.8+ and JDK 17+.
+Everything else downloads automatically on first run.
 
 ```bash
-git clone https://github.com/richomeless/YtvProbe.git
-cd YtvProbe/converter
+git clone https://github.com/richomeless/YTV-Pro-32bit-Converter.git
+cd YTV-Pro-32bit-Converter/converter
 python convert.py YTV_PRO.apks
 ```
 
@@ -101,4 +116,4 @@ version number.
 armeabi-v7a, Mi Box.*
 
 *Not affiliated with YTV Pro / Yacine TV. The `app/` folder contains the
-original probe tool used to analyze the native library.*
+Android converter app; `converter/` contains the command-line version.*

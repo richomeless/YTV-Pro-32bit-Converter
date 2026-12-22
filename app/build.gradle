@@ -1,17 +1,35 @@
 plugins { id 'com.android.application' }
+
 android {
-    namespace 'com.probe.ytv'
+    namespace 'dev.richomeless.ytv32'
     compileSdk 34
     defaultConfig {
-        applicationId 'com.probe.ytv'
+        applicationId 'dev.richomeless.ytv32'
         minSdk 26
         targetSdk 34
         versionCode 1
         versionName '1.0'
-        ndk { abiFilters 'arm64-v8a' }
+        multiDexEnabled true
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+    packagingOptions {
+        resources {
+            excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE*',
+                         'META-INF/NOTICE*', 'META-INF/*.SF', 'META-INF/*.DSA',
+                         'META-INF/*.RSA']
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.13.1'
+    // Split-APK merging + binary manifest editing (pure Java, runs on-device)
+    implementation 'io.github.reandroid:ARSCLib:1.4.0'
+    // Dex reading/writing for the class transplant
+    implementation 'org.smali:dexlib2:2.5.2'
+    // APK v1+v2 signing on-device
+    implementation 'com.android.tools.build:apksig:8.13.2'
 }
