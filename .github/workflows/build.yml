@@ -14,9 +14,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
-      - run: base64 -d app/src/main/jniLibs/arm64-v8a/libpk-lib.so.b64 > app/src/main/jniLibs/arm64-v8a/libpk-lib.so
       - run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: YtvProbe
+          name: YTV32Converter
           path: app/build/outputs/apk/debug/app-debug.apk
